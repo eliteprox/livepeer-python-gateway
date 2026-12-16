@@ -287,6 +287,7 @@ class LiveRunnerRegistration:
         proxy: bool = False,
         version: str = "",
         metadata: str = "",
+        openapi_url: str = "",
         status: str = "ready",
         capacity: int = 1,
         gpu: LiveRunnerGPU | None = None,
@@ -310,6 +311,7 @@ class LiveRunnerRegistration:
         self._price_info = price_info
         self._version = version
         self._metadata = metadata
+        self._openapi_url = openapi_url
         self._status = status
         self._capacity = capacity
         self._gpu = gpu
@@ -475,6 +477,8 @@ class LiveRunnerRegistration:
             payload["version"] = self._version
         if self._metadata:
             payload["metadata"] = self._metadata
+        if self._openapi_url:
+            payload["openapi_url"] = self._openapi_url
         if self._status:
             payload["status"] = self._status
         if self._gpu is not None:
@@ -644,6 +648,7 @@ async def register_runner(
     proxy: bool = False,
     version: str = "",
     metadata: str = "",
+    openapi_url: str = "",
     status: str = "ready",
     capacity: int = 1,
     gpu: LiveRunnerGPU | None = None,
@@ -668,6 +673,7 @@ async def register_runner(
         proxy=proxy,
         version=version,
         metadata=metadata,
+        openapi_url=openapi_url,
         status=status,
         capacity=capacity,
         gpu=gpu,

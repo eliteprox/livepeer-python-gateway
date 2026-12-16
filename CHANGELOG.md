@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `register_runner(openapi_url=...)` to advertise a client-reachable OpenAPI
+  document in discovery. Needs livepeer/node v1.0.11 or later.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

@@ -1204,6 +1204,7 @@ class TestLiveRunnerRegistration:
                     unit=" CUSTOM ",
                     proxy=True,
                     metadata='{"region":"us-west","tier":"warm"}',
+                    openapi_url="https://docs.example.com/scope/openapi.json",
                     gpu=LiveRunnerGPU(id="gpu-1", name="NVIDIA L40S", vram_mb=46068),
                     heartbeat_interval_s=0.01,
                     unregister_on_close=False,
@@ -1242,6 +1243,10 @@ class TestLiveRunnerRegistration:
         assert "runner_id" not in calls[0][1]
         assert calls[1][1]["runner_id"] == "runner-1"
         assert calls[1][1]["metadata"] == '{"region":"us-west","tier":"warm"}'
+        # Node clears a link a later heartbeat leaves out, so each one carries it.
+        assert [call[1]["openapi_url"] for call in calls[:2]] == [
+            "https://docs.example.com/scope/openapi.json"
+        ] * 2
         assert reg.runner_id == "runner-1"
         assert reg.orchestrator_url == "https://service.example.com/orch-base"
         assert reg.heartbeat_ttl_s == 20.0
@@ -1300,6 +1305,7 @@ class TestLiveRunnerRegistration:
             await reg.close()
 
         assert calls[0][1]["mode"] == "single-shot"
+        assert "openapi_url" not in calls[0][1]
 
     async def test_register_rejects_invalid_mode_before_heartbeat(self) -> None:
         with mock.patch.object(live_runner, "post_json") as post_json_mock:
